@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A surprise for Echo</title>
+<meta name="claude:search" content="A space themed surprise gift website for a best friend named Echo. Stars form his name, then screens follow with a quiz, a letter, an emoji running game, a gift catching game with pop-up wishes and a New Year poem.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#f6f2ff;--pink:#ff7ab8;--gold:#ffd766;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 17px/1.6 Nunito,sans-serif;background:radial-gradient(circle at 80% 10%,#4b2a85,transparent 45%),#0d0a2a;background-attachment:fixed}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#ffd766,transparent),radial-gradient(2px 2px at 150px 60px,#fff,transparent);background-size:180px 170px;animation:tw 3s infinite alternate}
+@keyframes tw{to{opacity:.35}}
+section{display:none;max-width:480px;margin:auto;padding:28px 16px;text-align:center}
+section.on{display:block;animation:in .8s}
+@keyframes in{from{opacity:0;transform:scale(.6)}}
+h1,h2{font-family:'Baloo 2',cursive;color:var(--gold);line-height:1.2}
+button{font:800 1rem Nunito,sans-serif;border:0;border-radius:30px;padding:12px 20px;margin:6px;background:var(--pink);color:#24093f;cursor:pointer}
+.card{background:#ffffff17;border:1px solid #ffffff40;border-radius:22px;padding:18px}
+canvas{width:100%}
+#gift{font-size:6rem;background:none;animation:bob 1.2s infinite alternate}
+@keyframes bob{to{transform:translateY(-12px) rotate(6deg)}}
+#game,#sky2{position:relative;height:260px;overflow:hidden;touch-action:manipulation;user-select:none}
+#game{border-bottom:6px solid var(--gold)}
+#girl,#ob{position:absolute;bottom:0;font-size:2.8rem;line-height:1}
+#girl{left:30px;transform:scaleX(-1)}
+#ob small{display:block;font-size:.75rem;text-align:center}
+#fall{position:absolute;top:-70px;font-size:3rem;background:none;padding:0;animation:drop 3.5s linear infinite}
+@keyframes drop{to{top:270px}}
+#pop{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:24px;background:#0d0a2ad9}
+#pop[hidden]{display:none}
+#pop>div{background:#3b2273;border:3px solid var(--gold);border-radius:24px;padding:24px;font-size:1.25rem;animation:flashin .6s}
+#pop b{font-size:5rem}
+@keyframes flashin{from{transform:scale(0) rotate(-180deg);filter:brightness(4)}}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+
+<section class="on">
+<canvas id="cv" width="360" height="170" aria-label="Stars writing ECHO"></canvas>
+<h2>Psst… the universe has something for you</h2>
+<button id="gift" aria-label="Open the gift">🎁</button>
+<p>Tap the gift to open</p>
+</section>
+
+<section>
+<h1>Round 1: Best friend’s exam 📝</h1>
+<div class="card"><p id="q"></p><div id="opts"></div><p id="res" aria-live="polite"></p></div>
+<button class="next" id="qn" hidden>Next surprise 🚀</button>
+</section>
+
+<section>
+<h1>A letter for you 💌</h1>
+<div class="card">
+<p>Dear Echoooo,</p>
+<p>First, a tiny sorry 🥺 I couldn’t give you a gift on your birthday. उस दिन मैं काम में थोड़ा busy थी। But I didn’t forget. I made you one, and this is it.</p>
+<p>Thank you for listening to my endless bakwaas, for checking up on me, and for remembering the tiniest things. You make me feel cared for without making a big deal of it.</p>
+<p>Keep smiling, keep winning, and don’t you dare disappear.</p>
+<p><b>Love you, you absolute idiot 💗<br>Your Bauni, your Rosguli</b></p>
+</div>
+<button class="next">Next: mission “reach Echo” 🏃‍♀️</button>
+</section>
+
+<section>
+<h1>Bauni runs to Echo</h1>
+<p>Tap the game (or press Space) to jump. <b id="left"></b></p>
+<div id="game" class="card"><div id="girl">🏃‍♀️</div><div id="ob"></div></div>
+<p id="msg" aria-live="polite"></p>
+<button id="run">Start running</button>
+<button class="next" id="rn" hidden>Next: catch your gifts 🎁</button>
+</section>
+
+<section>
+<h1>Catch the gifts</h1>
+<p>Every gift has a wish inside. Catch all 6!</p>
+<div id="sky2" class="card"><button id="fall" aria-label="Catch gift">🎁</button></div>
+<p class="card" id="wish" aria-live="polite">Your wishes will appear here ✨</p>
+<button class="next" id="gn" hidden>One last thing… 🌠</button>
+<div id="pop" role="status" hidden><div><b>🎁✨</b><p id="pw"></p><button id="ok">Keep catching</button></div></div>
+</section>
+
+<section>
+<h1>Happy New Year 2027, Echo! 🎆</h1>
+<div class="card" style="white-space:pre-line">Sitaaron ki bheed mein ek naam chamakta hai,
+meri har bakwaas jo chup-chaap sunta hai.
+Na roshni ka shor, na koi bada sa daava,
+bas “tu theek hai?” wala pyaara sa bulaava.
+
+Naya saal tujhe dher saari hansi de,
+har mushkil ke aage ek nayi si khushi de.
+Twinkle twinkle little star,
+please Eko don’t go far. ⭐</div>
+<button id="again">Watch again 🔁</button>
+</section>
+
+<script>
+const $=i=>document.getElementById(i),S=[...document.querySelectorAll('section')];let cur=0;
+const go=()=>{S[cur].classList.remove('on');S[++cur].classList.add('on');scrollTo(0,0)};
+document.querySelectorAll('.next').forEach(b=>b.onclick=go);
+$('gift').onclick=go;$('again').onclick=()=>location.reload();
+
+const x=$('cv').getContext('2d');x.font='800 110px sans-serif';x.textAlign='center';x.fillText('ECHO',180,125);
+const d=x.getImageData(0,0,360,170).data,P=[];
+for(let j=0;j<170;j+=5)for(let i=0;i<360;i+=5)if(d[(j*360+i)*4+3]>128)P.push({x:Math.random()*360,y:Math.random()*170,tx:i,ty:j});
+(function star(){x.clearRect(0,0,360,170);for(const p of P){p.x+=(p.tx-p.x)*.025;p.y+=(p.ty-p.y)*.025;x.fillStyle=Math.random()<.05?'#fff':'#ffd766';x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill()}if(!cur)requestAnimationFrame(star)})();
+
+const Q=[['What does Echo call me?',['Bauni','Rosguli','Both, obviously'],2],['Which gesture came before Christmas?',['A Discord decoration','A pet alien','Nothing'],0],['Who is stuck with whom?',['Nobody','Echo is stuck with me','Ask later'],1],['What is Echo to me?',['Just a username','A Wi-Fi password','My best friend'],2]];
+let n=0;(function quiz(){if(n==Q.length){$('q').textContent='Result: 100% certified best friend 🏆';$('opts').innerHTML='';$('qn').hidden=false;return}$('q').textContent=Q[n][0];$('opts').innerHTML='';Q[n][1].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{if(i==Q[n][2]){$('res').textContent='Sahi jawab! ✅';n++;quiz()}else $('res').textContent='Galat! Dobara socho 😤'};$('opts').append(b)})})();
+
+const O=[['📚','Exams'],['🎭','Drama'],['🤣','Memes'],['🙋‍♂️','Boyfriend']];
+let k=0,ox,y=0,v=0,on=false,last;
+const put=()=>{ox=$('game').clientWidth;const o=O[k%4];$('ob').innerHTML=o[0]+'<small>'+o[1]+'</small>';$('left').textContent=k+'/8 dodged'};
+const jump=()=>{if(on&&y==0)v=11};
+$('game').onpointerdown=jump;
+onkeydown=e=>{if(e.code=='Space'&&on){e.preventDefault();jump()}};
+$('run').onclick=()=>{$('run').hidden=true;$('msg').textContent='Bhaago Bauni!';put();on=true;last=performance.now();requestAnimationFrame(loop)};
+function loop(t){const s=Math.min((t-last)/16.7,3);last=t;v-=.55*s;y=Math.max(0,y+v*s);if(!y)v=0;ox-=4*s;
+if(ox<65&&ox>25&&y<40){$('msg').textContent='Oops, '+O[k%4][1]+' ne pakad liya! Try again.';ox=$('game').clientWidth}
+if(ox<-60){k++;if(k==8){on=false;$('left').textContent='8/8 dodged';$('ob').innerHTML='🧑‍🚀<small>Echo</small>';$('ob').style.left='85px';$('girl').style.bottom='0';$('msg').textContent='Pahunch gayi! 🫂 “Echo, ab baat karo.”';$('rn').hidden=false;return}$('msg').textContent='Dodged! 😎';put()}
+$('ob').style.left=ox+'px';$('girl').style.bottom=y+'px';requestAnimationFrame(loop)}
+
+const W=['May 2027 be your luckiest year ⭐','May you keep winning at everything 🏆','May your smile never go on leave 😄','May you get all the love you give 💗','May every exam be kind to you 📚','May our bakwaas never end 🫶'];
+let g=0;const f=$('fall');f.style.left='40%';
+f.addEventListener('animationiteration',()=>f.style.left=Math.random()*80+'%');
+f.onpointerdown=f.onclick=e=>{if(e.type=='click'&&e.detail)return;if(g==6)return;$('pw').textContent=W[g];$('wish').textContent=(g+1)+'/6 gifts caught';g++;$('pop').hidden=false;f.style.visibility='hidden';f.style.animation='none';f.offsetWidth;f.style.animation='';f.style.left=Math.random()*80+'%';if(g==6){f.hidden=true;$('gn').hidden=false}};
+
+$('ok').onclick=()=>{$('pop').hidden=true;f.style.visibility='';f.style.animation='none';f.offsetWidth;f.style.animation=''};
+</script>
+</body>
+</html>
